@@ -1,0 +1,49 @@
+name: Publish birthday card
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Set public preview URLs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          set -eu
+          mkdir published
+          cp -R assets styles.css script.js published/
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, html
+          base = os.environ["SITE_URL"].rstrip("/") + "/"
+          if not base.startswith(("https://", "http://")):
+              raise ValueError("Check Settings > Pages")
+          page = Path("index.html").read_text(encoding="utf-8")
+          page = page.replace('content="./', 'content="' + html.escape(base, quote=True))
+          Path("published/index.html").write_text(page, encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: published
+      - id: deploy
+        uses: actions/deploy-pages@v4

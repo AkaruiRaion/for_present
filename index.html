@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F3ED">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Для тебя, мам</title>
+  <meta name="description" content="Маленький мир из твоих любимых роз. С любовью, твой сын.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Для тебя, мам">
+  <meta property="og:description" content="Маленький мир из твоих любимых роз. С любовью, твой сын.">
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="./assets/images/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Букет роз Pink Floyd в мягком солнечном свете">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Для тебя, мам">
+  <meta name="twitter:image" content="./assets/images/preview.jpg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/rose.png">
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div id="book" data-scene="0">
+    <header>
+      <button class="brand" type="button" aria-label="Для тебя, мам. К началу" data-go="0">
+        <svg viewBox="0 0 42 57" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 55Q22 45 21 28M19 41Q10 30 2 32Q5 41 19 41M17 45Q23 31 39 33Q31 43 21 42M27 27Q35 21 35 9Q16 14 19 28Q29 28 35 17M19 28Q10 27 7 11Q16 11 21 18M11 11Q10 5 19 3Q30 1 32 10M13 11Q21 3 28 10L23 15M16 12Q22 8 24 11M20 30Q13 30 10 23M21 29Q27 29 32 23"/>
+        </svg>
+        <span>Для тебя, мам</span>
+      </button>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Включить музыку" data-action="sound">
+        <span class="note"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18.5V6L21 3v12.5M9 9l12-3"/>
+          <ellipse cx="6" cy="19.5" rx="3.1" ry="2.25" transform="rotate(-20 6 19.5)"/>
+          <ellipse cx="18" cy="16.5" rx="3.1" ry="2.25" transform="rotate(-20 18 16.5)"/>
+        </svg></span>
+        <span id="sound-label">Музыка</span>
+      </button>
+    </header>
+    <main id="stage" tabindex="-1">
+      <section class="scene cover">
+        <div class="art" role="img" aria-label="Малиново-розовая роза Pink Floyd"></div>
+        <div class="copy" id="opening">
+          <noscript><h1>Мам, <em>это для тебя</em></h1><p>Чтобы открыть подарок, включи JavaScript в браузере.</p></noscript>
+        </div>
+        <img class="petal first" width="180" height="180" alt="" src="assets/images/petal.webp">
+        <img class="petal second" width="204" height="204" alt="" src="assets/images/fold.webp">
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Выбрать главу">
+        <span id="current" aria-hidden="true">01</span>
+        <div id="chapters"></div>
+        <span aria-hidden="true">06</span>
+      </nav>
+    </footer>
+  </div>
+  <dialog id="secret" aria-label="Ещё несколько слов">
+    <div id="symbol" aria-hidden="true"></div>
+    <p></p>
+    <button class="text-btn" data-action="close">Закрыть</button>
+  </dialog>
+  <p id="status" role="status"></p>
+</body>
+</html>
